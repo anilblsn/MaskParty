@@ -1,0 +1,79 @@
+{
+  "expo": {
+    "name": "Private Mask",
+    "slug": "privatemask",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/iosicons/AppIcon~ios-marketing.png",
+    "scheme": "privatemask",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "icon": "./assets/images/iosicons/AppIcon~ios-marketing.png",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anilss.privatemask",
+      "buildNumber": "2",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSExceptionDomains": {
+            "87.248.157.140": {
+              "NSExceptionAllowsInsecureHTTPLoads": true,
+              "NSIncludesSubdomains": true
+            }
+          }
+        }
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0D0D0D",
+        "foregroundImage": "./assets/images/iosicons/AppIcon~ios-marketing.png"
+      },
+      "package": "com.anilss.privatemask",
+      "usesCleartextTraffic": true,
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/iosicons/AppIcon~ios-marketing.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0D0D0D",
+          "image": "./assets/images/iosicons/AppIcon~ios-marketing.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#0D0D0D",
+            "image": "./assets/images/iosicons/AppIcon~ios-marketing.png"
+          },
+          "ios": {
+            "backgroundColor": "#0D0D0D",
+            "image": "./assets/images/iosicons/AppIcon~ios-marketing.png",
+            "imageWidth": 180
+          },
+          "android": {
+            "backgroundColor": "#0D0D0D",
+            "image": "./assets/images/iosicons/AppIcon~ios-marketing.png",
+            "imageWidth": 180
+          }
+        }
+      ],
+      [
+        "./plugins/with-ios-app-icon.js",
+        {
+          "iconDir": "assets/images/iosicons"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
