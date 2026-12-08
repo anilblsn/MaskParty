@@ -1,4 +1,4 @@
-import * as Haptics from 'expo-haptics';
+import { impact, ImpactFeedbackStyle } from '@/utils/haptics';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -20,7 +20,7 @@ export function SelectionCard({
   onPress,
 }: SelectionCardProps) {
   const handlePress = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    impact(ImpactFeedbackStyle.Light);
     onPress();
   };
 

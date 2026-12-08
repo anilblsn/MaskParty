@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { InstallPrompt } from '@/components/pwa/install-prompt';
 import { AnimatedSplash } from '@/components/splash/animated-splash';
 import { AppTheme } from '@/constants/theme';
 import { UnreadMessagesProvider } from '@/contexts/unread-messages-context';
@@ -43,6 +44,7 @@ export default function RootLayout() {
                 <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
               </Stack>
               <StatusBar style="light" />
+              {!isSplashVisible ? <InstallPrompt /> : null}
             </ThemeProvider>
           </UnreadMessagesProvider>
         </UserProvider>

@@ -1,4 +1,4 @@
-import * as Haptics from 'expo-haptics';
+import { impact, ImpactFeedbackStyle } from '@/utils/haptics';
 import { Pressable, StyleSheet, Text, type PressableProps } from 'react-native';
 
 import { Palette } from '@/constants/theme';
@@ -10,7 +10,7 @@ type ButtonProps = PressableProps & {
 
 export function Button({ title, variant = 'primary', style, onPress, ...props }: ButtonProps) {
   const handlePress: PressableProps['onPress'] = (event) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    impact(ImpactFeedbackStyle.Light);
     onPress?.(event);
   };
 

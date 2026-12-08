@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -21,6 +20,7 @@ import { getIdentityLabel } from '@/constants/home';
 import { Palette } from '@/constants/theme';
 import { useUser } from '@/contexts/user-context';
 import { ApiError, deleteAccount, updateAbout } from '@/services/api';
+import { confirmAction, showMessage } from '@/utils/dialog';
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -70,48 +70,42 @@ export default function ProfileScreen() {
   };
 
   const handleSignOut = () => {
-    Alert.alert('Çıkış yap', 'Hesabından çıkmak istiyor musun?', [
-      { text: 'Vazgeç', style: 'cancel' },
-      {
-        text: 'Çıkış Yap',
-        onPress: () => {
-          void (async () => {
-            await signOut();
-            leaveToWelcome();
-          })();
-        },
+    confirmAction({
+      title: 'Çıkış yap',
+      message: 'Hesabından çıkmak istiyor musun?',
+      confirmText: 'Çıkış Yap',
+      onConfirm: () => {
+        void (async () => {
+          await signOut();
+          leaveToWelcome();
+        })();
       },
-    ]);
+    });
   };
 
   const handleDelete = () => {
-    Alert.alert(
-      'Hesabı sil',
-      'Hesabın kalıcı olarak silinecek. Emin misin?',
-      [
-        { text: 'Vazgeç', style: 'cancel' },
-        {
-          text: 'Sil',
-          style: 'destructive',
-          onPress: () => {
-            void (async () => {
-              setDeleting(true);
-              setError(undefined);
-              try {
-                await deleteAccount();
-                await signOut();
-                leaveToWelcome();
-              } catch (err) {
-                const msg = err instanceof ApiError ? err.message : 'Hesap silinemedi';
-                setError(msg);
-                setDeleting(false);
-                Alert.alert('Hesap silinemedi', msg);
-              }
-            })();
-          },
-        },
-      ],
-    );
+    confirmAction({
+      title: 'Hesabı sil',
+      message: 'Hesabın kalıcı olarak silinecek. Emin misin?',
+      confirmText: 'Sil',
+      destructive: true,
+      onConfirm: () => {
+        void (async () => {
+          setDeleting(true);
+          setError(undefined);
+          try {
+            await deleteAccount();
+            await signOut();
+            leaveToWelcome();
+          } catch (err) {
+            const msg = err instanceof ApiError ? err.message : 'Hesap silinemedi';
+            setError(msg);
+            setDeleting(false);
+            showMessage('Hesap silinemedi', msg);
+          }
+        })();
+      },
+    });
   };
 
   return (

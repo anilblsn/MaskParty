@@ -1,5 +1,5 @@
 import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
-import * as Haptics from 'expo-haptics';
+import { impact, ImpactFeedbackStyle } from '@/utils/haptics';
 import { PlatformPressable } from '@react-navigation/elements';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -15,7 +15,7 @@ export function DiscoverTabButton({ style, ...props }: BottomTabBarButtonProps) 
       style={[style, styles.button]}
       onPressIn={(ev) => {
         if (process.env.EXPO_OS === 'ios') {
-          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+          impact(ImpactFeedbackStyle.Medium);
         }
         props.onPressIn?.(ev);
       }}>
